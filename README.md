@@ -11,7 +11,63 @@
 
 </div>
 
-This repository organizes papers by what kind of explanation claim they can support. It is not a leaderboard and it is not a generic LLM bibliography. The list is structured around four questions:
+<p align="center">
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#reading-paths">Reading Paths</a> |
+  <a href="#catalog-labels">Catalog Labels</a> |
+  <a href="#data-files">Data</a> |
+  <a href="#contributing">Contribute</a>
+</p>
+
+This repository is a claim-aware reading map for explainability, interpretability, transparency, and auditability in large language models. It organizes papers by what kind of explanation claim each paper can support and what kind of evidence makes that claim credible.
+
+It is designed for:
+
+- **Survey readers** who want a quick map of LLM XAI subareas and neighboring surveys.
+- **Paper authors** who need claim-grounded citations rather than a long undifferentiated bibliography.
+- **Benchmark and method builders** who want to see which explanation targets and evidence standards are already covered.
+- **Reviewers and auditors** who need to separate plausible explanations from faithful, useful, or intervention-backed explanations.
+
+It is not a leaderboard and it is not a generic LLM bibliography. The full machine-readable list is in [`data/papers.csv`](data/papers.csv). Nearby surveys and scope boundaries are in [`data/overlap_surveys.csv`](data/overlap_surveys.csv).
+
+## Quick Start
+
+| Goal | Start Here | What to Look For |
+| --- | --- | --- |
+| Understand the field quickly | [Surveys and Scope Boundaries](#surveys-and-scope-boundaries) | Where existing surveys overlap, and why this list is organized by explanation claims. |
+| Cite natural-language explanation work | [Rationales and Natural-Language Explanation](#rationales-and-natural-language-explanation) | Faithfulness tests, self-explanation limits, and free-text explanation metrics. |
+| Evaluate explanation quality | [Evaluation Protocols](#evaluation-protocols) | Benchmarks, faithfulness protocols, and best-practice evaluation warnings. |
+| Study internal model behavior | [Probing Representation and Attribution](#probing-representation-and-attribution) and [Mechanistic and Intrinsic Interpretability](#mechanistic-and-intrinsic-interpretability) | Probes, attribution, circuits, sparse features, activation patching, and localization. |
+| Explain RAG, memory, or editing | [Data Memory Retrieval and Editing](#data-memory-retrieval-and-editing) | Data attribution, context attribution, memory, and knowledge-editing evidence. |
+| Audit agents or tool-use systems | [Agentic and System-Level Transparency](#agentic-and-system-level-transparency) | Traces, tool attribution, multi-agent accountability, and system-level monitoring. |
+| Reuse the catalog programmatically | [Data Files](#data-files) | CSV fields, validation command, and maintenance notes. |
+
+## Catalog Snapshot
+
+| View | Count |
+| --- | ---: |
+| Total curated entries | 76 |
+| Core claim-evidence anchors | 37 |
+| Background anchors | 8 |
+| Boundary and adjacent anchors | 13 |
+| Neighboring surveys | 13 |
+| Review methodology papers | 4 |
+| Archival entries | 26 |
+| Preprint entries | 50 |
+
+## Reading Paths
+
+| If your question is... | Read this path |
+| --- | --- |
+| "Can I trust a model's verbal rationale?" | Background LLM capabilities -> Rationales and natural-language explanation -> Evaluation protocols. |
+| "What evidence makes an explanation faithful rather than just plausible?" | Rationales -> Evaluation protocols -> Probing, representation, and attribution. |
+| "How do I connect surface explanations to internal mechanisms?" | Probing and attribution -> Mechanistic and intrinsic interpretability -> Evaluation protocols. |
+| "How do I explain retrieved context, memorized data, or model edits?" | Data memory retrieval and editing -> Evaluation protocols -> Human-centered and governance-oriented explainability. |
+| "What changes when the LLM is part of an agentic system?" | Background tool-use papers -> Agentic and system-level transparency -> Governance-oriented explainability. |
+
+## Catalog Labels
+
+The list is structured around four catalog questions:
 
 | Axis | Question |
 | --- | --- |
@@ -20,23 +76,38 @@ This repository organizes papers by what kind of explanation claim they can supp
 | **Stakeholder** | Who needs the explanation: user, developer, evaluator, auditor, operator, domain expert, or system builder? |
 | **Judgment lens** | What is being judged: plausibility, faithfulness, mechanistic validity, utility, benchmarking quality, risk, or coverage? |
 
-The full machine-readable list is in [`data/papers.csv`](data/papers.csv). Nearby surveys and scope boundaries are in [`data/overlap_surveys.csv`](data/overlap_surveys.csv).
+Layer labels in [`data/papers.csv`](data/papers.csv):
+
+| Label | Meaning |
+| --- | --- |
+| `core-anchor` | Direct evidence for a main explanation or evaluation claim. |
+| `background-anchor` | Context-setting LLM capability or interface paper. |
+| `boundary-anchor` | Adjacent area that changes the explanation object or audit surface. |
+| `adjacent-bridge` | Useful bridge paper near the boundary of the list. |
+| `overlap-survey` | Nearby survey used for positioning and scope comparison. |
+| `methodology` | Review, reporting, or evidence-synthesis methodology. |
 
 ## Contents
 
+- [Quick Start](#quick-start)
+- [Catalog Snapshot](#catalog-snapshot)
+- [Reading Paths](#reading-paths)
+- [Catalog Labels](#catalog-labels)
 - [Scope](#scope)
 - [Background LLM Capabilities](#background-llm-capabilities)
-- [Surveys And Scope Boundaries](#surveys-and-scope-boundaries)
-- [Rationales And Natural-Language Explanation](#rationales-and-natural-language-explanation)
+- [Surveys and Scope Boundaries](#surveys-and-scope-boundaries)
+- [Rationales and Natural-Language Explanation](#rationales-and-natural-language-explanation)
 - [Evaluation Protocols](#evaluation-protocols)
-- [Probing Representation And Attribution](#probing-representation-and-attribution)
-- [Mechanistic And Intrinsic Interpretability](#mechanistic-and-intrinsic-interpretability)
-- [Data Memory Retrieval And Editing](#data-memory-retrieval-and-editing)
-- [Agentic And System-Level Transparency](#agentic-and-system-level-transparency)
-- [Human-Centered And Governance-Oriented Explainability](#human-centered-and-governance-oriented-explainability)
+- [Probing Representation and Attribution](#probing-representation-and-attribution)
+- [Mechanistic and Intrinsic Interpretability](#mechanistic-and-intrinsic-interpretability)
+- [Data Memory Retrieval and Editing](#data-memory-retrieval-and-editing)
+- [Agentic and System-Level Transparency](#agentic-and-system-level-transparency)
+- [Human-Centered and Governance-Oriented Explainability](#human-centered-and-governance-oriented-explainability)
 - [Review Methodology](#review-methodology)
 - [Data Files](#data-files)
+- [Maintenance Checks](#maintenance-checks)
 - [Citation Policy](#citation-policy)
+- [Contributing](#contributing)
 
 ## Scope
 
@@ -69,7 +140,7 @@ These are context-setting papers. They are included because they introduce inter
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://openreview.net/forum?id=WE_vluYUL-X) (`yao2023react`)
 - [Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761) (`schick2023toolformer`)
 
-## Surveys And Scope Boundaries
+## Surveys and Scope Boundaries
 
 - [Explainability for Large Language Models: A Survey](https://doi.org/10.1145/3639372) (`survey_llm_explainability_2024`)
 - [From Understanding to Utilization: A Survey on Explainability for Large Language Models](https://arxiv.org/abs/2401.12874) (`survey_understanding_utilization_2024`)
@@ -83,7 +154,7 @@ These are context-setting papers. They are included because they introduce inter
 - [Explainable and Interpretable Multimodal Large Language Models](https://arxiv.org/abs/2412.02104) (`dang_mllm_xai_survey_2024`)
 - [Large Vision-Language Model Alignment and Misalignment](https://aclanthology.org/2025.findings-emnlp.90/) (`shu_lvlm_alignment_xai_2025`)
 
-## Rationales And Natural-Language Explanation
+## Rationales and Natural-Language Explanation
 
 - [Are Self-Explanations from Large Language Models Faithful?](https://aclanthology.org/2024.findings-acl.19/) (`self_explanations_faithful_2024`)
 - [Language Models Don't Always Say What They Think](https://arxiv.org/abs/2305.04388) (`cot_unfaithful_2023`)
@@ -92,6 +163,7 @@ These are context-setting papers. They are included because they introduce inter
 - [The Probabilities Also Matter](https://aclanthology.org/2024.acl-short.49/) (`probabilities_matter_2024`)
 - [Verbosity Tradeoffs and the Impact of Scale on the Faithfulness of LLM Self-Explanations](https://arxiv.org/abs/2503.13445) (`verbosity_tradeoffs_2025`)
 - [Towards Faithful Natural Language Explanations](https://aclanthology.org/2025.emnlp-main.529/) (`faithful_nle_activation_patching_2025`)
+- [Explaining Black Box Text Modules in Natural Language with Language Models](https://arxiv.org/abs/2305.09863) (`nl_black_box_text_modules_2023`)
 
 ## Evaluation Protocols
 
@@ -102,16 +174,17 @@ These are context-setting papers. They are included because they introduce inter
 - [Towards Best Practices of Activation Patching in Language Models](https://arxiv.org/abs/2309.16042) (`activation_patching_best_practices_2024`)
 - [Have Faith in Faithfulness](https://arxiv.org/abs/2403.17806) (`faith_in_faithfulness_2024`)
 
-## Probing Representation And Attribution
+## Probing Representation and Attribution
 
 - [A Structural Probe for Finding Syntax in Word Representations](https://aclanthology.org/N19-1419/) (`structural_probe_2019`)
 - [Representation Engineering](https://arxiv.org/abs/2310.01405) (`representation_engineering_2023`)
 - [Language Models Represent Space and Time](https://arxiv.org/abs/2310.02207) (`lm_space_time_2023`)
+- [LLMs Know More Than They Show](https://arxiv.org/abs/2410.02707) (`llms_know_more_2024`)
 - [Neurons in Large Language Models](https://arxiv.org/abs/2309.04827) (`neurons_llm_2023`)
 - [JoPA: Explaining Large Language Model's Generation via Joint Prompt Attribution](https://aclanthology.org/2025.acl-long.1074/) (`jopa_2025`)
 - [Analyzing Chain-of-Thought Prompting via Gradient-based Feature Attributions](https://arxiv.org/abs/2307.13339) (`cot_feature_attributions_2023`)
 
-## Mechanistic And Intrinsic Interpretability
+## Mechanistic and Intrinsic Interpretability
 
 - [Interpretability in the Wild](https://arxiv.org/abs/2211.00593) (`interpretability_wild_2022`)
 - [Towards Automated Circuit Discovery](https://arxiv.org/abs/2304.14997) (`automated_circuit_discovery_2023`)
@@ -123,18 +196,19 @@ These are context-setting papers. They are included because they introduce inter
 - [ProSparse](https://aclanthology.org/2025.coling-main.180/) (`prosparse_2025`)
 - [AtP*: An Efficient and Scalable Method for Localizing LLM Behaviour to Components](https://arxiv.org/abs/2403.00745) (`atp_star_2024`)
 
-## Data Memory Retrieval And Editing
+## Data Memory Retrieval and Editing
 
 - [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262) (`rome_2022`)
 - [DATE-LM](https://arxiv.org/abs/2507.09424) (`date_lm_2025`)
 - [Mechanistic Data Attribution](https://arxiv.org/abs/2601.21996) (`mechanistic_data_attribution_2026`)
+- [Improving Contextual Faithfulness of Large Language Models via Retrieval Heads-Induced Optimization](https://aclanthology.org/2025.acl-long.826/) (`improving_contextual_faithfulness_2025`)
 - [Attributing Response to Context in RAG](https://arxiv.org/abs/2505.16415) (`context_attribution_rag_2025`)
 - [KGRAG-Ex](https://arxiv.org/abs/2507.08443) (`kgrag_ex_2025`)
 - [Precision Knowledge Editing](https://arxiv.org/abs/2410.03772) (`precision_knowledge_editing_2024`)
 - [Detecting Edit Failures in Large Language Models](https://aclanthology.org/2023.findings-acl.733/) (`detecting_edit_failures_2023`)
 - [Understanding and Mitigating Gender Bias in LLMs via Interpretable Neuron Editing](https://arxiv.org/abs/2501.14457) (`gender_bias_neuron_editing_2025`)
 
-## Agentic And System-Level Transparency
+## Agentic and System-Level Transparency
 
 - [Interpreting Agentic Systems](https://arxiv.org/abs/2601.17168) (`agentic_systems_2026`)
 - [Because We Have LLMs, We Can and Should Pursue Agentic Interpretability](https://arxiv.org/abs/2506.12152) (`because_llms_agentic_interpretability_2025`)
@@ -147,7 +221,7 @@ These are context-setting papers. They are included because they introduce inter
 - [AgentSHAP](https://arxiv.org/abs/2512.12597) (`agentshap_2025`)
 - [Evaluating Very Long-Term Conversational Memory of LLM Agents](https://arxiv.org/abs/2402.17753) (`very_long_term_memory_agents_2024`)
 
-## Human-Centered And Governance-Oriented Explainability
+## Human-Centered and Governance-Oriented Explainability
 
 - [Usable XAI](https://arxiv.org/abs/2403.08946) (`usable_xai_2024`)
 - [XAI for All](https://arxiv.org/abs/2401.13110) (`xai_for_all_2024`)
@@ -167,6 +241,18 @@ These are context-setting papers. They are included because they introduce inter
 | --- | --- |
 | [`data/papers.csv`](data/papers.csv) | Curated evidence-layer papers, grouped by layer, category, evidence status, and manuscript role. |
 | [`data/overlap_surveys.csv`](data/overlap_surveys.csv) | Nearby surveys and why they do not subsume this claim-evidence framing. |
+
+The CSV is intentionally small and plain. It can be read directly with spreadsheet software, pandas, DuckDB, or any standard CSV parser.
+
+## Maintenance Checks
+
+Run the lightweight catalog validator before sending a pull request or publishing a larger update:
+
+```bash
+python3 scripts/validate_catalog.py
+```
+
+The validator checks duplicate keys, required columns, year format, evidence status labels, README coverage, and README keys that are not present in the CSV.
 
 ## Citation Policy
 

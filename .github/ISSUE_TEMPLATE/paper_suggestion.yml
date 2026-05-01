@@ -1,0 +1,64 @@
+name: Paper suggestion
+description: Suggest a paper for the LLM XAI catalog
+title: "[Paper]: "
+labels: ["paper-suggestion"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+      description: Use the official paper title.
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: Publication or preprint year.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Stable link
+      description: DOI, ACL Anthology, OpenReview, arXiv, publisher page, or project page.
+    validations:
+      required: true
+  - type: dropdown
+    id: explanation_target
+    attributes:
+      label: Explanation target
+      options:
+        - Output or prediction
+        - Rationale or chain of thought
+        - Representation or probe
+        - Circuit or component
+        - Data, memory, retrieval, or editing
+        - Tool use, agent trace, or system behavior
+        - Human, governance, or audit process
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence grounding
+      description: What kind of evidence does the paper provide?
+      placeholder: Human evaluation, faithfulness test, benchmark, attribution, perturbation, causal intervention, system trace, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: Explain the claim-evidence role of this paper in 2-4 sentences.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Basic checks
+      options:
+        - label: I have checked that this is not only a general LLM capability paper.
+          required: true
+        - label: I have checked the current README for obvious duplicates.
+          required: true
